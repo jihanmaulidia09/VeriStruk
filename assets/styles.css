@@ -1,0 +1,434 @@
+/* Alasan tipografi (R-06, R-31): IBM Plex Sans memberi kejelasan angka & huruf formal instrumen keuangan; IBM Plex Mono menjaga kesejajaran koordinat & skor (tabular-nums). */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+/* Alasan palet (R-25, R-29, R-31, R-34): Token warna terpusat dengan kontras terukur >= 6.3:1 pada tema Light maupun Dark. */
+:root {
+    --vs-accent: #1E40AF;
+    --vs-accent-fg: #FFFFFF;
+    --vs-border: rgba(100, 116, 139, 0.28);
+    --vs-hairline: rgba(100, 116, 139, 0.18);
+    --vs-ok-fg: #065F46;
+    --vs-ok-bg: #D1FAE5;
+    --vs-ok-bd: #6EE7B7;
+    --vs-warn-fg: #92400E;
+    --vs-warn-bg: #FEF3C7;
+    --vs-warn-bd: #FCD34D;
+    --vs-danger-fg: #991B1B;
+    --vs-danger-bg: #FEE2E2;
+    --vs-danger-bd: #FCA5A5;
+    --vs-ai-fg: #6B21A8;
+    --vs-ai-bg: #F3E8FF;
+    --vs-ai-bd: #D8B4FE;
+    --vs-info-fg: #1E3A8A;
+    --vs-info-bg: #DBEAFE;
+    --vs-info-bd: #93C5FD;
+    --vs-box-manual: #DC2626;
+    --vs-box-ai: #7E22CE;
+    --vs-bar-ok: #059669;
+    --vs-bar-warn: #D97706;
+}
+
+html, body, [class*="css"] {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+footer {visibility: hidden;}
+
+/* Alasan interaksi & aksesibilitas (R-03, R-32, R-39): Pointer konsisten, target sentuh >= 44px, dan fokus keyboard jelas. */
+button, a[href], summary, select, input[type="checkbox"], input[type="radio"], [role="tab"] {
+    cursor: pointer;
+}
+button:disabled, input:disabled, select:disabled {
+    cursor: not-allowed;
+}
+div.stButton > button,
+div.stDownloadButton > button,
+div[data-testid="stPopover"] > button,
+button[data-baseweb="tab"] {
+    min-height: 44px;
+    border-radius: 8px;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="tab"]:focus-visible {
+    outline: 2px solid var(--vs-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Angka forensik tabular monospace */
+.mono-val {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* Header terintegrasi tanpa tumpukan eyebrow pill atau gradien dekoratif (R-01, R-09) */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+}
+.brand-mark {
+    display: inline-block;
+    background-color: var(--vs-accent);
+    color: var(--vs-accent-fg);
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+}
+.brand-sep {
+    color: var(--text-color);
+    opacity: 0.5;
+}
+.brand-scope {
+    color: var(--text-color);
+    opacity: 0.82;
+    font-weight: 500;
+}
+h1.sys-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.24;
+    margin: 0 0 0.35rem 0;
+    padding: 0;
+    letter-spacing: -0.02em;
+}
+p.sys-subtitle {
+    font-size: 0.96rem;
+    color: var(--text-color);
+    opacity: 0.82;
+    margin: 0 0 0.4rem 0;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* Membatasi tinggi gambar struk vertikal agar pas dibandingkan kiri vs kanan */
+div[data-testid="stImage"] img {
+    max-height: 520px !important;
+    width: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block !important;
+    object-fit: contain !important;
+    border-radius: 8px;
+    border: 1px solid var(--vs-border);
+}
+
+/* Alasan layout & radius (R-05, R-11, R-20, R-31): Panel instrumen berbingkai 10px + aksen garis atas 2px kobalt membedakan hierarki dari tombol 8px dan tag 4px. */
+.audit-list-panel, .scale-panel {
+    background-color: var(--secondary-background-color);
+    border: 1px solid var(--vs-border);
+    border-top: 2px solid var(--vs-accent);
+    border-radius: 10px;
+    padding: 16px 18px;
+}
+.panel-heading {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+.audit-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--vs-hairline);
+}
+.audit-row:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+}
+.audit-idx {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background-color: var(--vs-info-bg);
+    color: var(--vs-info-fg);
+    border: 1px solid var(--vs-info-bd);
+    border-radius: 4px;
+    padding: 3px 8px;
+    flex-shrink: 0;
+}
+.audit-body-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 3px;
+}
+.audit-body-desc {
+    font-size: 0.86rem;
+    color: var(--text-color);
+    opacity: 0.84;
+    line-height: 1.48;
+}
+
+/* Tabel skala ambang skor di kolom kanan halaman awal */
+.scale-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--vs-hairline);
+    font-size: 0.86rem;
+}
+.scale-row:last-of-type {
+    border-bottom: none;
+}
+.scale-range {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-color);
+    white-space: nowrap;
+}
+.scale-note {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--vs-hairline);
+    font-size: 0.84rem;
+    color: var(--text-color);
+    opacity: 0.84;
+    line-height: 1.48;
+}
+
+/* KPI Cards hasil evaluasi (kontras solid pada pill di Light & Dark) */
+.kpi-card {
+    background-color: var(--secondary-background-color);
+    border: 1px solid var(--vs-border);
+    border-top: 2px solid var(--vs-accent);
+    border-radius: 10px;
+    padding: 14px 16px;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.82;
+    margin-bottom: 4px;
+}
+.kpi-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    line-height: 1.25;
+    margin-bottom: 8px;
+}
+.kpi-status-ok, .kpi-status-warn, .kpi-status-danger {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    width: fit-content;
+}
+.kpi-status-ok {
+    background-color: var(--vs-ok-bg);
+    color: var(--vs-ok-fg);
+    border: 1px solid var(--vs-ok-bd);
+}
+.kpi-status-warn {
+    background-color: var(--vs-warn-bg);
+    color: var(--vs-warn-fg);
+    border: 1px solid var(--vs-warn-bd);
+}
+.kpi-status-danger {
+    background-color: var(--vs-danger-bg);
+    color: var(--vs-danger-fg);
+    border: 1px solid var(--vs-danger-bd);
+}
+
+/* Progress bar skor dengan semantik ARIA */
+.score-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: var(--vs-hairline);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 12px 0;
+}
+.score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.25s ease;
+}
+
+/* Badges & Legend chips (4px radius, kontras terverifikasi >= 6.8:1) */
+.badge-manual {
+    display: inline-block;
+    background-color: var(--vs-danger-bg);
+    color: var(--vs-danger-fg);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--vs-danger-bd);
+    margin-bottom: 6px;
+}
+.badge-ai {
+    display: inline-block;
+    background-color: var(--vs-ai-bg);
+    color: var(--vs-ai-fg);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--vs-ai-bd);
+    margin-bottom: 6px;
+}
+.legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.legend-chip-manual {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: var(--vs-danger-bg);
+    border: 1px solid var(--vs-danger-bd);
+    color: var(--vs-danger-fg);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+.legend-chip-ai {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: var(--vs-ai-bg);
+    border: 1px solid var(--vs-ai-bd);
+    color: var(--vs-ai-fg);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+.dot-manual {
+    width: 10px; height: 10px; border-radius: 2px;
+    background-color: var(--vs-box-manual); display: inline-block; flex-shrink: 0;
+}
+.dot-ai {
+    width: 10px; height: 10px; border-radius: 2px;
+    background-color: var(--vs-box-ai); display: inline-block; flex-shrink: 0;
+}
+
+/* Detail teknis di bawah penjelasan temuan */
+.tech-meta-bar {
+    background-color: var(--secondary-background-color);
+    border: 1px solid var(--vs-border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-top: 8px;
+    font-size: 0.84rem;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+/* Tabel properti metadata tanpa JSON mentah */
+.meta-table {
+    width: 100%;
+    border: 1px solid var(--vs-border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--vs-hairline);
+    font-size: 0.86rem;
+}
+.meta-row:last-child {
+    border-bottom: none;
+}
+.meta-key {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.84;
+}
+.meta-val {
+    font-weight: 500;
+    color: var(--text-color);
+    text-align: right;
+    word-break: break-word;
+}
+.status-chip-ok {
+    display: inline-block;
+    background-color: var(--vs-ok-bg);
+    color: var(--vs-ok-fg);
+    border: 1px solid var(--vs-ok-bd);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 4px;
+}
+.status-chip-danger {
+    display: inline-block;
+    background-color: var(--vs-danger-bg);
+    color: var(--vs-danger-fg);
+    border: 1px solid var(--vs-danger-bd);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 4px;
+}
+.sidebar-box {
+    background-color: var(--vs-info-bg);
+    border: 1px solid var(--vs-info-bd);
+    color: var(--vs-info-fg);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    margin-bottom: 12px;
+}
+
+/* Hormat preferensi reduced motion (R-39) */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Responsivitas mobile <= 768px (R-03) */
+@media (max-width: 768px) {
+    h1.sys-title {
+        font-size: 1.4rem;
+    }
+    .kpi-card, .audit-list-panel, .scale-panel {
+        margin-bottom: 10px;
+    }
+    .meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    .meta-val {
+        text-align: left;
+    }
+    div[data-testid="stImage"] img {
+        max-width: 100% !important;
+        max-height: 400px !important;
+    }
+}
